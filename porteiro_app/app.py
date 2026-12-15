@@ -8,10 +8,10 @@ app = Flask(__name__, template_folder='templates')
 app.secret_key = os.environ.get('SECRET_KEY', 'upway-dev-secret-change-me')
 
 DB_CONFIG = {
-    'host': '127.0.0.1',
-    'user': 'root',
-    'password': 'REMOVIDO',
-    'db': 'upway_db',
+    'host': os.environ.get('DB_HOST', '127.0.0.1'),
+    'user': os.environ.get('DB_USER', 'root'),
+    'password': os.environ.get('DB_PASS', ''),
+    'db': os.environ.get('DB_NAME', 'upway_db'),
     'charset': 'utf8mb4',
     'cursorclass': DictCursor,
     'autocommit': False

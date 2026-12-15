@@ -1,10 +1,12 @@
 <?php
 declare(strict_types=1);
 
-const DB_HOST = '127.0.0.1';
-const DB_NAME = 'upway_db';
-const DB_USER = 'root';
-const DB_PASS = 'REMOVIDO';
+// Credenciais lidas de variaveis de ambiente (nunca escreva senhas no codigo).
+// Sem variaveis definidas, usa o padrao do XAMPP local (root sem senha).
+define('DB_HOST', getenv('DB_HOST') ?: '127.0.0.1');
+define('DB_NAME', getenv('DB_NAME') ?: 'upway_db');
+define('DB_USER', getenv('DB_USER') ?: 'root');
+define('DB_PASS', getenv('DB_PASS') !== false ? (string) getenv('DB_PASS') : '');
 
 function obterConexao(): PDO
 {
